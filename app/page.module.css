@@ -1,0 +1,82 @@
+/* ---------- каркас ---------- */
+.sec { max-width: 980px; margin: 0 auto; padding: 72px 24px; }
+.alt { max-width: none; background: var(--card); border-top: 1px solid var(--bd); border-bottom: 1px solid var(--bd); }
+.inW { max-width: 932px; margin: 0 auto; }
+.heroS { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; }
+
+.hero { font-size: 5rem; display: inline-block; animation: floatK 3s ease-in-out infinite; }
+.tag { display: inline-block; background: var(--ac2); color: var(--ac); font-weight: 600; padding: 6px 14px; border-radius: 99px; font-size: 0.9rem; margin-bottom: 16px; }
+
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.card { background: var(--card); border: 1px solid var(--bd); border-radius: 18px; padding: 20px; }
+.alt .card { background: var(--bg); }
+.card b { display: block; font-size: 1.15rem; margin: 8px 0 6px; }
+.card p { font-size: 1rem; margin: 0; }
+.big { font-size: 2.4rem; }
+.num { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 800; color: var(--ac); }
+
+/* ---------- появление при прокрутке ---------- */
+.rv { transition: opacity 0.6s ease, transform 0.6s ease; }
+.hide { opacity: 0; transform: translateY(26px); }
+
+/* ---------- шаги ---------- */
+.step { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; }
+.step span { flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--ac); color: #fff; display: grid; place-items: center; font-weight: 800; }
+.step b { display: block; font-size: 1.2rem; }
+.step p { margin: 2px 0 0; }
+
+/* ---------- демо-игра ---------- */
+.bins { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); margin-top: 18px; }
+.bin { border: 0; border-radius: 16px; padding: 14px 8px; color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; transition: transform 0.15s; }
+.bin:hover:not(:disabled) { transform: translateY(-3px); }
+.bin:disabled { cursor: default; opacity: 0.85; }
+.item { text-align: center; padding: 22px; }
+.e { font-size: 4.5rem; display: block; }
+.itemOk { animation: popK 0.4s; border-color: var(--ac); }
+.itemBad { animation: shakeK 0.4s; border-color: var(--bad); }
+.fb { min-height: 1.6em; font-weight: 700; }
+
+/* ---------- анимация «бак / улица» ---------- */
+.scene { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 12px; }
+.lane { background: var(--bg); border: 1px solid var(--bd); border-radius: 18px; padding: 16px; }
+.ttlG, .ttlR { margin: 0 0 6px; font-size: 1.1rem; }
+.ttlG { color: var(--ac); }
+.ttlR { color: var(--bad); }
+
+.road { position: relative; height: 150px; border-bottom: 4px solid var(--bd); overflow: hidden; }
+.ppl { position: absolute; left: 6%; bottom: 0; font-size: 3.4rem; line-height: 1; transform-origin: 50% 100%; animation: leanK 6s infinite; animation-play-state: paused; }
+.bn { position: absolute; right: 8%; bottom: 0; font-size: 3.4rem; line-height: 1; }
+
+.fly { position: absolute; left: calc(6% + 38px); bottom: 62px; font-size: 1.7rem; line-height: 1; --dx: 150px; --dy: 0px; }
+.flyR { --dx: 95px; --dy: 56px; }
+
+.fx, .fy, .fo { display: block; animation-duration: 6s; animation-iteration-count: infinite; animation-play-state: paused; }
+.fx { animation-name: fxK; animation-timing-function: linear; }
+.fy { animation-name: fyK; animation-timing-function: ease-out; }
+.foOk { animation-name: foOkK; }
+.foBad { animation-name: foBadK; }
+
+.mark { position: absolute; right: 10%; top: 6px; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 1.9rem; font-weight: 800; opacity: 0; animation: markK 6s infinite; animation-play-state: paused; }
+.markOk { background: var(--ac); }
+.markBad { background: var(--bad); }
+.cap { margin: 10px 0 0 !important; font-size: 0.95rem !important; }
+
+/* запуск, когда блок виден на экране */
+.play .fx, .play .fy, .play .fo, .play .ppl, .play .mark { animation-play-state: running; }
+
+/* ---------- keyframes ---------- */
+@keyframes fxK { 0%, 15% { transform: translateX(0); } 40%, 100% { transform: translateX(var(--dx)); } }
+@keyframes fyK { 0%, 15% { transform: translateY(0); } 27% { transform: translateY(-58px); } 40%, 100% { transform: translateY(var(--dy)); } }
+@keyframes foOkK { 0%, 40% { opacity: 1; } 44%, 100% { opacity: 0; } }
+@keyframes foBadK { 0%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes leanK { 0%, 12% { transform: rotate(0); } 18% { transform: rotate(-9deg); } 26%, 100% { transform: rotate(0); } }
+@keyframes markK { 0%, 44% { opacity: 0; transform: scale(0); } 52% { opacity: 1; transform: scale(1.25); } 58%, 90% { opacity: 1; transform: scale(1); } 96%, 100% { opacity: 0; transform: scale(1); } }
+@keyframes floatK { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes popK { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes shakeK { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
+/* без анимаций у пользователя: показываем всё сразу */
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; }
+  .mark { opacity: 1; }
+}
